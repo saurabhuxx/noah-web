@@ -4,6 +4,10 @@ Noah is a pet platform: discover compatible pets nearby, match with their owners
 vetted services, shop essentials, and support adoption — with every pet carrying a
 verified **Global Pet ID (GPID)**.
 
+**▶ Live preview: https://saurabhuxx.github.io/noah-web/**
+Choose *Sign in to the demo account* — the seeded account already has pets, matches,
+bookings, orders and adoption requests to explore.
+
 This repository holds the **responsive web application** (`src/web`) alongside the
 original mobile prototype it was built from (`src/app`), both running on one shared
 domain layer.
@@ -48,6 +52,21 @@ tests/                     responsive, a11y, workflow and contrast suites
 There is no server: `src/app/data.ts` is seed data and `src/app/reducer.ts` is the
 business logic. State persists to `localStorage`, so a reload keeps your cart, matches and
 bookings. **Reset demo data** in the account menu clears it.
+
+## Deployment
+
+Pushing to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml),
+which type-checks, builds with `--base=/noah-web/` and publishes to GitHub Pages.
+
+Two details are specific to Pages project sites:
+
+* The router reads its basename from `import.meta.env.BASE_URL`, so it follows whatever
+  `--base` the build used. Locally that is `/`, so nothing changes in development.
+* Pages has no rewrite rules, so the build copies `index.html` to `404.html`. Deep links
+  such as `/noah-web/services/1` are served that file and resolved by the client router.
+  They render correctly but return an HTTP 404 status — unavoidable on Pages, and
+  harmless here since the app is marked `noindex`. A host with real SPA rewrites
+  (Netlify, Vercel, Cloudflare Pages) would return 200.
 
 ## Notes
 
